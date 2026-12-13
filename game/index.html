@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Walls Remember Your Lies — a lantern maze</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: radial-gradient(120% 120% at 20% 0%, #1b1440 0%, #0b1026 55%, #160a2e 100%);
+    color: #f4efff; display: flex; flex-direction: column; overflow: hidden;
+    overscroll-behavior: none; -webkit-tap-highlight-color: transparent;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+    padding: 10px 18px 6px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif; font-size: clamp(19px, 3.2vw, 34px);
+    letter-spacing: 0.04em; color: #ffe9a8; text-shadow: 0 2px 18px rgba(255,180,60,.45);
+  }
+  h1 .lies { color: #ff6b6b; }
+  .tag { font-size: clamp(11px, 1.5vw, 15px); color: #c9b8ff; }
+  #hud {
+    display: flex; flex-wrap: wrap; gap: 6px 10px; margin-left: auto;
+    font-weight: 700; font-size: clamp(11px, 1.6vw, 16px);
+  }
+  #hud span {
+    background: rgba(24,18,64,.82); border: 1px solid rgba(160,140,255,.5);
+    border-radius: 999px; padding: 4px 12px; white-space: nowrap;
+  }
+  #hud-time.danger { color: #ff8a8a; border-color: #ff4d4d; }
+  main { flex: 1; min-height: 0; position: relative; padding: 2px 10px; }
+  #stage { display: block; width: 100%; height: 100%; border-radius: 16px; touch-action: manipulation; }
+  #banner {
+    position: absolute; left: 50%; bottom: 18px; transform: translate(-50%, 16px);
+    max-width: min(92%, 860px); text-align: center; pointer-events: none;
+    background: rgba(8,5,28,.88); border: 1px solid rgba(255,217,138,.65);
+    color: #fff3cf; border-radius: 14px; padding: 10px 18px;
+    font-size: clamp(13px, 2vw, 19px); font-weight: 650;
+    opacity: 0; transition: opacity .22s ease-out, transform .22s cubic-bezier(.23,1,.32,1);
+  }
+  #banner.show { opacity: 1; transform: translate(-50%, 0); }
+  footer {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+    padding: 6px 18px 12px; color: #bdb0ee; font-size: clamp(11px, 1.5vw, 14px);
+  }
+  footer b { color: #ffe9a8; }
+  #pad { margin-left: auto; display: grid; grid-template-columns: repeat(3, 44px); gap: 4px; }
+  #pad button {
+    height: 40px; border-radius: 12px; border: 1px solid rgba(160,140,255,.6);
+    background: rgba(30,22,80,.9); color: #fff3cf; font-size: 18px; cursor: pointer;
+  }
+  #pad button:active { transform: scale(.94); background: rgba(90,64,200,.95); }
+  #pad .blank { visibility: hidden; }
+  @media (hover: hover) { #pad button:hover { background: rgba(70,50,170,.95); } }
+  @media (prefers-reduced-motion: reduce) { #banner { transition: none; } }
+  #verdict { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>THE WALLS REMEMBER <span class="lies">YOUR LIES</span></h1>
+    <div class="tag">Every gilded dead-end door is a lie. The wall carves it in red, dims your lantern, and the flood steals five seconds.</div>
+  </div>
+  <div id="hud" aria-live="polite">
+    <span id="hud-level">LEVEL 1</span>
+    <span id="hud-keys">KEYS</span>
+    <span id="hud-time">FLOOD 02:30</span>
+    <span id="hud-steps">STEPS 0</span>
+    <span id="hud-lies">LIES 0</span>
+    <span id="hud-score">SCORE 0</span>
+  </div>
+</header>
+<main>
+  <canvas id="stage" aria-label="Lantern maze game board"></canvas>
+  <div id="banner" role="status"></div>
+  <div id="verdict"></div>
+</main>
+<footer>
+  <span><b>Move</b> arrows / WASD / click / D-pad</span>
+  <span><b>Goal</b> every 🗝 true key, then the EXIT portal before the flood</span>
+  <span><b>Space</b> lantern hint · <b>N</b> next depth · <b>R</b> retry · <b>M</b> sound</span>
+  <div id="pad" aria-label="Touch controls">
+    <span class="blank"></span><button data-move="0,-1" aria-label="Up">▲</button><span class="blank"></span>
+    <button data-move="-1,0" aria-label="Left">◀</button><button data-move="0,1" aria-label="Down">▼</button><button data-move="1,0" aria-label="Right">▶</button>
+  </div>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
